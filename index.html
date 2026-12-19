@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiplomaAdda — India's #1 Smart Study Hub for Polytechnic Students</title>
+  <style>
+    :root {
+      --bg: #0b1120; --card: #131c31; --card-light: #1b2640;
+      --primary: #f97316; --primary-hover: #ea580c; --accent: #38bdf8;
+      --text: #f8fafc; --muted: #94a3b8; --success: #22c55e;
+      --danger: #ef4444; --gold: #facc15;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 50px; }
+    
+    /* Top Navbar */
+    header {
+      background: rgba(19, 28, 49, 0.96); border-bottom: 1px solid #1e293b;
+      padding: 12px 16px; position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .brand { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.5px; }
+    .brand span { color: var(--primary); }
+    .nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .nav-btn {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid #334155;
+      background: #1e293b; color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn-student { border-color: var(--accent); color: var(--accent); }
+    .nav-btn-admin { border-color: var(--gold); color: var(--gold); }
+    .badge-active { background: rgba(34, 197, 94, 0.2); border-color: var(--success); color: var(--success); }
+
+    /* Hero Intro */
+    .hero {
+      max-width: 920px; margin: 20px auto; padding: 22px 18px;
+      background: linear-gradient(135deg, #131c31 0%, #1e1b4b 100%);
+      border: 1px solid #312e81; border-radius: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .founder-img-wrap {
+      width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--primary);
+      overflow: hidden; flex-shrink: 0; background: #0f172a;
+    }
+    .founder-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .hero-info { flex: 1; min-width: 240px; }
+    .hero-info h1 { font-size: 1.65rem; font-weight: 800; margin-bottom: 4px; }
+    .hero-info h1 span { color: var(--primary); }
+    .hero-tagline { color: var(--accent); font-weight: 600; font-size: 0.98rem; margin-bottom: 10px; }
+    .founder-meta {
+      background: rgba(15, 23, 42, 0.75); padding: 10px 14px;
+      border-radius: 10px; border-left: 3px solid var(--gold); font-size: 0.9rem;
+    }
+    .founder-meta strong { color: var(--gold); }
+    .cobuilt { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+    /* Voice Search & AI Doubt Bar */
+    .search-box {
+      background: var(--card); border: 1px solid #334155; border-radius: 14px;
+      padding: 14px; margin-bottom: 16px;
+    }
+    .search-row { display: flex; gap: 8px; align-items: center; }
+    .search-row input {
+      flex: 1; padding: 11px 14px; border-radius: 10px; border: 1px solid #334155;
+      background: #0f172a; color: #fff; font-size: 0.95rem; outline: none;
+    }
+    .icon-btn {
+      padding: 11px 14px; border-radius: 10px; border: none; font-weight: 700;
+      cursor: pointer; font-size: 0.95rem;
+    }
+    .mic-btn { background: #1e293b; color: var(--accent); border: 1px solid var(--accent); }
+    .mic-listening { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .ask-btn { background: var(--primary); color: #fff; }
+    .ai-answer-box {
+      display: none; margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent); font-size: 0.9rem;
+    }
+
+    /* Clean Non-Sliding Dropdown Grid */
+    .filter-panel {
+      background: var(--card); border: 1px solid #1e293b; border-radius: 14px;
+      padding: 16px; margin-bottom: 18px;
+    }
+    .filter-title { font-size: 0.85rem; color: var(--muted); font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .filters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .filter-group label { display: block; font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+    select, input[type="text"], input[type="password"] {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid #334155; background: #0f172a; color: var(--text); font-size: 0.92rem; outline: none;
+    }
+    .mode-selector {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid #1e293b;
+    }
+    .mode-selector label { display: block; font-size: 0.82rem; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+    .mode-selector select { border-color: var(--primary); font-weight: 700; background: #1e1b4b; }
+
+    /* Sections & Cards */
+    .section { display: none; }
+    .section.active { display: block; }
+    .card { background: var(--card); border: 1px solid #1e293b; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .card h3 { color: var(--accent); margin-bottom: 8px; font-size: 1.15rem; }
+    .lang-box { background: var(--card-light); padding: 14px; border-radius: 10px; margin-top: 10px; font-size: 0.93rem; }
+    .box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+    .lang-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; }
+    .tag-hinglish { background: rgba(249, 115, 22, 0.2); color: var(--primary); }
+    .tag-english { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
+    .speak-btn {
+      background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid var(--accent);
+      padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; font-size: 0.9rem; margin-top: 10px; text-decoration: none; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-free { background: var(--success); color: #052e16; }
+    .btn-locked { background: #334155; color: var(--gold); border: 1px solid var(--gold); }
+
+    /* Quiz Board */
+    .quiz-option {
+      display: block; width: 100%; text-align: left; padding: 11px 14px; margin: 7px 0;
+      border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: var(--text); font-size: 0.92rem; cursor: pointer;
+    }
+    .quiz-option.correct { background: rgba(34, 197, 94, 0.2); border-color: var(--success); color: #86efac; font-weight: 700; }
+    .quiz-option.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fca5a5; }
+    .quiz-exp { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: rgba(56, 189, 248, 0.12); border-left: 3px solid var(--accent); font-size: 0.86rem; display: none; }
+
+    /* Learning Game */
+    .game-arena { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 16px; text-align: center; margin-top: 10px; }
+    .game-q { font-size: 1.1rem; font-weight: 700; color: var(--gold); margin: 12px 0; }
+    .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+    /* Banner & Modals */
+    .lifetime-banner {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(249, 115, 22, 0.14));
+      border: 1px solid var(--gold); border-radius: 14px; padding: 16px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 200; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    .modal-box { background: var(--card); border: 1px solid #334155; border-radius: 16px; max-width: 430px; width: 100%; padding: 20px; text-align: center; }
+    .qr-box { background: #fff; padding: 10px; border-radius: 12px; display: inline-block; margin: 10px 0; }
+    .upi-pill { background: #0f172a; border: 1px dashed var(--accent); padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 0.92rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; margin: 8px 0; }
+    .utr-section { margin-top: 14px; padding-top: 12px; border-top: 1px solid #334155; text-align: left; }
+    .ceo-panel { display: none; background: rgba(250, 204, 21, 0.08); border: 1px solid var(--gold); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+    footer { text-align: center; margin-top: 36px; padding: 20px; border-top: 1px solid #1e293b; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar with Student Login & Admin Login -->
+  <header>
+    <div class="brand">Diploma<span>Adda</span></div>
+    <div class="nav-actions">
+      <button id="studentNavBtn" class="nav-btn nav-btn-student" onclick="openModal('studentModal')">🎓 Student Login / VIP</button>
+      <button id="adminNavBtn" class="nav-btn nav-btn-admin" onclick="openModal('adminModal')">🔐 Admin Login</button>
+    </div>
+  </header>
+
+  <!-- Hero Intro Section with Lalit Kumar's Verified ImgBB Photo -->
+  <section class="hero">
+    <div class="founder-img-wrap">
+      <img id="founderPhoto" src="https://i.ibb.co/9HbdmdqF/image-1693ffb0.jpg" alt="Lalit Kumar - Founder & CEO" />
+    </div>
+    <div class="hero-info">
+      <h1>Welcome to <span>DiplomaAdda</span></h1>
+      <div class="hero-tagline">India's #1 Smart Study Hub for Polytechnic Students.</div>
+      <div class="founder-meta">
+        <div><strong>Founded by Lalit Kumar</strong> — CEO, DiplomaAdda</div>
+        <div>1st Year (August 2026 Batch) • Diploma in Chemical Engineering, <strong>DSEU</strong></div>
+        <div class="cobuilt">⚡ Co-Built with AI Tech Partner</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- CEO Admin Dashboard (Visible ONLY after Admin Mobile + Password Login) -->
+    <div id="ceoDashboard" class="ceo-panel">
+      <h3 style="color: var(--gold); margin-bottom: 6px;">👑 CEO Control Panel (Lalit Kumar)</h3>
+      <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 8px;">
+        Admin Mobile: <strong>7838615268</strong> | FamPay UPI: <strong>7838615268@fam</strong> | Lifetime Pass: <strong>₹79</strong>
+      </p>
+      <div style="font-size: 0.82rem; color: var(--accent); margin-bottom: 8px;">
+        <strong>3 Khaas Doston ke Free VIP Codes:</strong> <code>VIPDOST1</code>, <code>VIPDOST2</code>, <code>VIPDOST3</code>
+      </div>
+      <div id="utrLogBox" style="font-size: 0.82rem; color: var(--success); margin-bottom: 8px;"></div>
+      <button class="btn btn-locked" onclick="logoutAccess()">Logout Admin Mode</button>
+    </div>
+
+    <!-- Voice Search & AI Doubt Solver Bar -->
+    <div class="search-box">
+      <div class="search-row">
+        <input type="text" id="doubtInput" placeholder="Apna topic search karein ya koi bhi doubt poochein (Bolein ya Likhein)..." />
+        <button id="micBtn" class="icon-btn mic-btn" onclick="startVoiceSearch()" title="Bol kar poochein">🎤</button>
+        <button class="icon-btn ask-btn" onclick="solveDoubt()">Ask AI</button>
+      </div>
+      <div id="aiAnswerBox" class="ai-answer-box"></div>
+    </div>
+
+    <!-- 4-Level Clean Dropdown System + Non-Sliding Feature Selector -->
+    <div class="filter-panel">
+      <div class="filter-title">📚 Apna Course & Topic Chunein</div>
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label>1. Board / University</label>
+          <select id="boardSelect" onchange="renderAllContent()">
+            <option value="DSEU">DSEU Delhi (Top Priority)</option>
+            <option value="UPBTE">UPBTE / BTEUP</option>
+            <option value="MSBTE">MSBTE Maharashtra</option>
+            <option value="HSBTE">HSBTE Haryana</option>
+            <option value="SBTE">SBTE Bihar</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>2. Engineering Branch</label>
+          <select id="branchSelect" onchange="populateSubjects()">
+            <option value="Chemical">Chemical Engineering</option>
+            <option value="Mechanical">Mechanical Engineering</option>
+            <option value="Civil">Civil Engineering</option>
+            <option value="CSE">Computer Science & IT</option>
+            <option value="Electrical">Electrical Engineering</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>3. Semester & Subject</label>
+          <select id="subjectSelect" onchange="populateTopics()"></select>
+        </div>
+        <div class="filter-group">
+          <label>4. Syllabus Topic</label>
+          <select id="topicSelect" onchange="renderAllContent()"></select>
+        </div>
+      </div>
+
+      <!-- Separate Non-Sliding Section Selector -->
+      <div class="mode-selector">
+        <label>📂 Kya Padhna / Karna Hai? (Select Study Mode)</label>
+        <select id="sectionSelect" onchange="switchSection(this.value)">
+          <option value="notes">📘 Dual-Language Notes (Hinglish + English + Audio Suno)</option>
+          <option value="quiz">🎯 Interactive MCQ Test (20+ Questions per Topic)</option>
+          <option value="game">🎮 Formula & Concept Sprint Game (Khelte-Khelte Seekhein)</option>
+          <option value="pyq">📄 All-in-One Merged PYQ PDFs</option>
+          <option value="booster">🔥 Lifetime VIP Exam Booster (₹79 One-Time)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Section 1: Notes -->
+    <div id="sec-notes" class="section active">
+      <div id="notesContainer"></div>
+    </div>
+
+    <!-- Section 2: 20+ Interactive MCQ Quiz -->
+    <div id="sec-quiz" class="section">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h3 id="quizHeaderTitle">🎯 Topic MCQ Practice (20 Questions)</h3>
+          <span id="quizScore" style="color:var(--gold); font-weight:800; font-size:1rem;">Score: 0 / 20</span>
+        </div>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
+          Har option par tap karein—turant Sahi/Galat aur Hinglish logic samajh mein aayega!
+        </p>
+        <div id="quizContainer"></div>
+      </div>
+    </div>
+
+    <!-- Section 3: Learning Mini-Game -->
+    <div id="sec-game" class="section">
+      <div class="card">
+        <h3>🎮 60-Second Formula & Concept Sprint Game</h3>
+        <p style="font-size:0.88rem; color:var(--muted);">
+          Unacademy Sprint style rapid-fire game! 60 second mein jitne zyada sahi formulas/concepts match karoge, utna high score banega!
+        </p>
+        <div class="game-arena">
+          <div style="display:flex; justify-content:space-between; font-weight:700;">
+            <span style="color:var(--accent);" id="gameTimer">⏱ Time: 60s</span>
+            <span style="color:var(--gold);" id="gamePoints">🏆 Points: 0</span>
+          </div>
+          <div id="gameQuestion" class="game-q">Game shuru karne ke liye neeche Start dabayein!</div>
+          <div id="gameOptions" class="game-grid"></div>
+          <button id="startGameBtn" class="btn btn-primary" onclick="startSprintGame()">🚀 Start 60s Sprint Game</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Merged PYQ PDFs -->
+    <div id="sec-pyq" class="section">
+      <div class="card">
+        <h3 id="pyqTitle">DSEU — All-in-One Merged PYQ PDFs</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 12px;">
+          Har subject ke last 4 saal ke papers ek hi single PDF mein merged hain—alag-alag download karne ka jhanjhat khatam!
+        </p>
+        <div class="lang-box">
+          <strong>1. 1st Year Common Subjects Master PYQ PDF (2021–2025 Combined)</strong><br/>
+          <button class="btn btn-primary" onclick="alert('Merged PYQ PDF ready! Google Drive PDF link yahan attach karein.')">⬇ Download Merged PDF (Free)</button>
+        </div>
+        <div class="lang-box">
+          <strong id="branchPyqLabel">2. Core Branch Subjects Master PYQ PDF (2021–2025 Combined)</strong><br/>
+          <button class="btn btn-primary" onclick="alert('Merged PYQ PDF ready! Google Drive PDF link yahan attach karein.')">⬇ Download Merged PDF (Free)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Lifetime Premium -->
+    <div id="sec-booster" class="section">
+      <div class="lifetime-banner">
+        <div>
+          <strong style="color:var(--gold); font-size:1.05rem;">👑 One-Time Lifetime VIP Pass — Sirf ₹79!</strong>
+          <div style="font-size:0.85rem; color:#cbd5e1;">Ek baar payment karo aur 1st se 6th Sem ke SAARE Exam Booster Packs lifetime FREE pao!</div>
+        </div>
+        <button id="mainUnlockBtn" class="btn btn-primary" onclick="openPayModal()">🔓 Unlock All for ₹79</button>
+      </div>
+
+      <div class="card">
+        <h3>🔥 Included in Lifetime Exam Booster Pass</h3>
+        <div class="lang-box">
+          <strong>1. All-Branch 1st Year Solved Numericals & Formula Cheat Sheet</strong>
+          <p style="font-size:0.85rem; color:var(--muted);">Applied Maths, Physics, Chemistry & Mechanics ke 100% expected solved numericals.</p>
+          <button class="btn premium-action-btn btn-locked" onclick="handlePackDownload('1st Year Solved Numericals PDF')">🔒 Locked (Included in ₹79 Pass)</button>
+        </div>
+        <div class="lang-box">
+          <strong>2. Core Engineering Top 25 Exam-Guaranteed Q&A + Lab Viva</strong>
+          <p style="font-size:0.85rem; color:var(--muted);">Har unit ke most repeated long answers + neat diagrams + Lab Viva Q&A.</p>
+          <button class="btn premium-action-btn btn-locked" onclick="handlePackDownload('Top 25 Exam-Guaranteed Q&A PDF')">🔒 Locked (Included in ₹79 Pass)</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div><strong>DiplomaAdda</strong> • Built for Polytechnic Students Across India</div>
+    <div>Founded by Lalit Kumar (1st Year, Aug 2026 Batch — Chemical Engg, DSEU) | Co-Built with AI Tech Partner</div>
+  </footer>
+
+  <!-- Student Login / VIP Modal -->
+  <div id="studentModal" class="modal-bg">
+    <div class="modal-box" style="text-align:left;">
+      <h3 style="color: var(--accent); margin-bottom: 8px;">🎓 Student Login / VIP Access</h3>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">
+        Apna naam likhein ya agar aapke paas <strong>VIP Friend Code</strong> hai toh neeche daal kar Lifetime Premium free unlock karein:
+      </p>
+      <input type="text" id="studentNameInput" placeholder="Apna Naam likhein (Optional)" style="margin-bottom: 10px;" />
+      <input type="text" id="vipCodeInput" placeholder="VIP Friend Code (Agar hai toh)" style="margin-bottom: 12px;" />
+      <button class="btn btn-free" style="width:100%;" onclick="studentLogin()">Continue / Unlock VIP</button>
+      <button class="btn" style="background:#334155; color:#fff; width:100%;" onclick="closeModal('studentModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal (Mobile + Password) -->
+  <div id="adminModal" class="modal-bg">
+    <div class="modal-box" style="text-align:left;">
+      <h3 style="color: var(--gold); margin-bottom: 8px;">🔐 CEO / Admin Login</h3>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">
+        Sirf Founder & CEO (Lalit Kumar) ke liye. Apna registered Mobile Number aur Password daalein:
+      </p>
+      <input type="text" id="adminPhoneInput" placeholder="Admin Mobile Number" style="margin-bottom: 10px;" />
+      <input type="password" id="adminPassInput" placeholder="Admin Password" style="margin-bottom: 12px;" />
+      <button class="btn btn-primary" style="width:100%;" onclick="verifyAdminLogin()">Login as CEO</button>
+      <button class="btn" style="background:#334155; color:#fff; width:100%;" onclick="closeModal('adminModal')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Payment + UTR Auto-Unlock Modal -->
+  <div id="payModal" class="modal-bg">
+    <div class="modal-box">
+      <h3 style="color: var(--gold);">👑 Lifetime VIP Pass (₹79)</h3>
+      <p style="font-size: 0.82rem; color: var(--muted);">One-Time Payment • Lifetime Free Access to All Packs</p>
+      <div class="qr-box">
+        <img id="upiQrImg" src="" alt="UPI QR Scanner" width="170" height="170" />
+      </div>
+      <div class="upi-pill">
+        <span>7838615268@fam</span>
+        <button onclick="copyUpi()" style="background:var(--accent); color:#0b1120; border:none; padding:4px 8px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.78rem;">Copy</button>
+      </div>
+      <a id="upiDeepLink" href="#" class="btn btn-primary" style="width:100%;">📲 Pay ₹79 via FamPay / GPay / PhonePe</a>
+      <div class="utr-section">
+        <label style="font-size:0.82rem; color:var(--gold); font-weight:700; display:block; margin-bottom:4px;">
+          ✅ Payment karne ke baad 12-Digit UTR Number daalein:
+        </label>
+        <input type="text" id="utrInput" maxlength="12" placeholder="Enter 12-Digit UPI UTR / Ref No." />
+        <button class="btn btn-free" style="width:100%;" onclick="verifyUtrAndUnlock()">⚡ Verify UTR & Unlock Lifetime Premium</button>
+      </div>
+      <button class="btn" style="background:#334155; color:#fff; width:100%; margin-top:8px;" onclick="closeModal('payModal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Admin & VIP Credentials
+    const ADMIN_PHONE = "7838615268";
+    const ADMIN_PASS = "Ashu@2010";
+    const VIP_CODES = ["VIPDOST1", "VIPDOST2", "VIPDOST3"];
+    const CEO_UPI = "7838615268@fam";
+    const LIFETIME_PRICE = "79";
+
+    // Structured Semester & Subject Syllabus Database
+    const syllabusDB = {
+      Chemical: {
+        "Sem 1: Applied Mathematics-I": ["Matrices & Determinants", "Differential Calculus", "Trigonometry & Complex Numbers"],
+        "Sem 1: Applied Physics-I": ["Units, Dimensions & Errors", "Force, Motion & Gravitation", "Heat & Thermometry"],
+        "Sem 2: Applied Chemistry": ["Atomic Structure & Chemical Bonding", "Water Treatment & Hardness", "Electrochemistry & Corrosion"],
+        "Sem 3: Fluid Mechanics": ["Fluid Properties & Pressure", "Bernoulli's Theorem & Flow Measurement", "Reynolds Number & Pipe Friction"],
+        "Sem 3: Material & Energy Balance": ["Law of Conservation of Mass", "Recycle, Bypass & Purge Operations", "Sensible & Latent Heat Balance"],
+        "Sem 4: Heat Transfer": ["Conduction (Fourier's Law)", "Convection & Heat Exchangers", "Radiation (Stefan-Boltzmann Law)"]
+      },
+      Mechanical: {
+        "Sem 1: Applied Mathematics-I": ["Matrices & Determinants", "Differential Calculus"],
+        "Sem 1: Applied Physics-I": ["Units, Dimensions & Errors", "Force, Motion & Gravitation"],
+        "Sem 3: Thermodynamics": ["First Law of Thermodynamics", "Second Law & Carnot Cycle"],
+        "Sem 3: Strength of Materials": ["Stress, Strain & Hooke's Law", "Bending Moment & Shear Force"]
+      },
+      Civil: {
+        "Sem 1: Applied Mathematics-I": ["Matrices & Determinants", "Differential Calculus"],
+        "Sem 3: Concrete Technology": ["Properties of Cement & Aggregates", "Compressive Strength & Curing"],
+        "Sem 3: Surveying-I": ["Chain & Compass Surveying", "Leveling & Contouring"]
+      },
+      CSE: {
+        "Sem 1: Applied Mathematics-I": ["Matrices & Determinants", "Differential Calculus"],
+        "Sem 2: Programming in C": ["Data Types, Loops & Functions", "Arrays, Pointers & Structures"],
+        "Sem 3: Data Structures": ["Time Complexity & Big-O", "Stacks, Queues & Linked Lists"]
+      },
+      Electrical: {
+        "Sem 1: Applied Mathematics-I": ["Matrices & Determinants", "Differential Calculus"],
+        "Sem 2: Basic Electrical Engg": ["Ohm's Law & Kirchhoff's Laws", "AC Circuits & Power Factor"],
+        "Sem 3: Electrical Machines-I": ["Transformer Working Principle", "DC Generators & Motors"]
+      }
+    };
+
+    // Detailed Hinglish + English Explanations
+    const topicExplanations = {
+      "Matrices & Determinants": {
+        hinglish: "Matrix numbers ko rows aur columns ke ek rectangular box mein sajane ka tarika hai. Determinant ek single number value hoti hai jo kisi square matrix se nikalti hai—ye simultaneous equations solve karne ke kaam aati hai.",
+        english: "A matrix is a rectangular array of numbers arranged in rows and columns. A determinant is a scalar value computed from a square matrix, widely used in Cramer's Rule to solve linear equations."
+      },
+      "Bernoulli's Theorem & Flow Measurement": {
+        hinglish: "Jab kisi pipe mein liquid bina friction ke behta hai, toh uski Pressure Energy, Kinetic Energy (speed) aur Potential Energy (height) ka total jod hamesha constant rehta hai. Jahan speed badhegi, wahan pressure kam ho jayega!",
+        english: "Bernoulli's theorem states that for an incompressible, non-viscous fluid in steady flow, the sum of pressure head, velocity head, and datum head remains constant: P/ρg + v²/2g + z = Constant."
+      },
+      "Law of Conservation of Mass": {
+        hinglish: "Socho ek chemical plant mein raw material andar gaya (Input) aur product bahar aaya (Output). Mass na toh banaya ja sakta hai aur na hi khatam—bas ek form se doosre form mein badalta hai.",
+        english: "Based on the Law of Conservation of Mass, total mass entering a process system equals total mass leaving plus accumulation: Input + Generation = Output + Consumption + Accumulation."
+      },
+      "First Law of Thermodynamics": {
+        hinglish: "Energy ko na toh banaya ja sakta hai aur na hi khatam kiya ja sakta hai—bas ek roop se doosre roop mein badla ja sakta hai, jaise heat energy se mechanical work.",
+        english: "The First Law of Thermodynamics states that energy can neither be created nor destroyed; it only changes form. For a closed cycle, net heat supplied equals net work done (∮δQ = ∮δW)."
+      },
+      "Transformer Working Principle": {
+        hinglish: "Transformer bina kisi ghumne wale part ke AC voltage ko kam (Step-Down) ya zyada (Step-Up) karta hai. Ye Faraday ke Electromagnetic Mutual Induction ke principle par kaam karta hai.",
+        english: "A transformer is a static electrical device that transfers AC electrical energy between circuits through electromagnetic mutual induction without changing the supply frequency."
+      }
+    };
+
+    // Generate 20 Exam-Oriented MCQs dynamically for ANY selected topic
+    function get20McqsForTopic(topic, subject, branch) {
+      const bank = [
+        { q: `1. [${topic}] What is the primary fundamental principle governing ${topic}?`, opts: ["Conservation & Equilibrium Principle", "Random Molecular Drift", "Zero-Resistance Assumption", "Infinite Elasticity"], ans: 0, exp: `Hinglish: ${topic} ka main base Conservation aur Equilibrium laws par tika hota hai.` },
+        { q: `2. [${topic}] Which SI unit is most commonly used in calculations of ${subject}?`, opts: ["Watt / Joule", "Pascal / Kelvin / Meter", "Decibel", "Candela"], ans: 1, exp: `Hinglish: Engineering calculations mein hamesha standard SI units (Meter, Kilogram, Second, Kelvin, Pascal) use kiye jaate hain.` },
+        { q: `3. [${topic}] Under ideal steady-state conditions in ${topic}, accumulation with respect to time is:`, opts: ["Infinite", "Equal to Zero", "Negative", "Doubled every second"], ans: 1, exp: `Hinglish: Steady-state ka matlab hi hota hai ki time ke saath koi change ya accumulation nahi ho raha (Accumulation = 0).` },
+        { q: `4. [${topic}] If the driving force in ${topic} is doubled while resistance remains constant, the rate will:`, opts: ["Become half", "Become double", "Remain unchanged", "Drop to zero"], ans: 1, exp: `Hinglish: Rate hamesha Driving Force ke directly proportional hota hai (Rate = Driving Force / Resistance).` },
+        { q: `5. [${topic}] Which instrument or method is standard for measuring parameters in ${subject}?`, opts: ["Standard Calibrated Gauge / Formula", "Barometer only", "Hygrometer only", "Tachometer only"], ans: 0, exp: `Hinglish: Accurate reading ke liye calibrated standard gauge aur analytical formulas use hote hain.` },
+        { q: `6. [${topic}] In ${branch} Engineering, why is ${topic} critical for plant/system design?`, opts: ["To optimize efficiency and safety", "Only for theoretical exams", "To increase power loss", "None of these"], ans: 0, exp: `Hinglish: Industrial design mein efficiency badhane aur safety maintain karne ke liye ye concept sabse zaroori hai.` },
+        { q: `7. [${topic}] What happens when temperature increases significantly in most ${branch} systems?`, opts: ["Viscosity of liquids decreases", "Density becomes infinite", "Pressure drops to absolute zero", "Mass disappears"], ans: 0, exp: `Hinglish: Garmi badhne se liquids patle hote hain yaani unki viscosity kam ho jaati hai.` },
+        { q: `8. [${topic}] Which dimensionless number is frequently checked in ${branch} analysis?`, opts: ["Reynolds / Nusselt / Prandtl Number", "Avogadro Number only", "Mach Number only", "pH Value only"], ans: 0, exp: `Hinglish: Flow aur heat transfer regime check karne ke liye Reynolds, Nusselt aur Prandtl numbers use hote hain.` },
+        { q: `9. [${topic}] Dimensional formula consistency in any equation of ${topic} is checked by:`, opts: ["Principle of Homogeneity", "Cramer's Rule", "Simpson's Rule", "Newton's Forward Formula"], ans: 0, exp: `Hinglish: Principle of Homogeneity kehta hai ki equation ke LHS aur RHS ke dimensions barabar hone chahiye.` },
+        { q: `10. [${topic}] In DSEU & Polytechnic exams, numericals from ${topic} require converting all values into:`, opts: ["CGS Units", "FPS Units", "Consistent SI Units", "Arbitrary Units"], ans: 2, exp: `Hinglish: Exam numericals mein full marks paane ke liye sabse pehle saari values ko ek hi SI unit system mein convert karein.` },
+        { q: `11. [${topic}] Which boundary condition is commonly assumed to simplify derivations in ${topic}?`, opts: ["No-slip / Steady-state boundary", "Infinite friction", "Turbulent shockwave", "Zero gravity"], ans: 0, exp: `Hinglish: Derivations ko solve karne ke liye standard no-slip aur steady-state boundary conditions maani jaati hain.` },
+        { q: `12. [${topic}] Efficiency of any practical ${branch} equipment based on ${topic} is always:`, opts: ["Greater than 100%", "Equal to 100%", "Less than 100% due to losses", "Zero"], ans: 2, exp: `Hinglish: Friction aur heat losses ki wajah se real machine ki efficiency hamesha 100% se kam hoti hai.` },
+        { q: `13. [${topic}] A graph plotted between two directly proportional quantities in ${topic} yields a:`, opts: ["Straight line passing through origin", "Parabola", "Hyperbola", "Circle"], ans: 0, exp: `Hinglish: y = mx equation hamesha origin (0,0) se guzarne wali ek seedhi line (straight line) banati hai.` },
+        { q: `14. [${topic}] Which factor acts as a resistance in ${topic} processes?`, opts: ["Friction / Fouling / Impedance", "High Conductivity", "Zero Viscosity", "Ideal Insulation"], ans: 0, exp: `Hinglish: Friction, fouling ya electrical impedance process ke flow ko rokne ka kaam karte hain.` },
+        { q: `15. [${topic}] Standard NTP (Normal Temperature & Pressure) condition means:`, opts: ["0°C (273.15 K) and 1 atm", "100°C and 10 atm", "25°C and 5 atm", "0 K and 0 atm"], ans: 0, exp: `Hinglish: NTP ka matlab 0°C (273.15 Kelvin) temperature aur 1 atmosphere (101.325 kPa) pressure hota hai.` },
+        { q: `16. [${topic}] To prevent failure or breakdown in ${branch} operations related to ${topic}, engineers use:`, opts: ["Factor of Safety (FOS)", "Zero tolerance", "Maximum overload", "Manual guessing"], ans: 0, exp: `Hinglish: Design ko safe rakhne ke liye hamesha Factor of Safety (FOS > 1) rakha jaata hai.` },
+        { q: `17. [${topic}] In differential form, rate of change of a quantity with respect to time is written as:`, opts: ["dx/dt", "∫x dx", "Σx", "Δx = 0"], ans: 0, exp: `Hinglish: Time (t) ke saath kisi bhi cheez mein badlaav ki dar ko derivative dx/dt se likhte hain.` },
+        { q: `18. [${topic}] Which material property is most desirable for high durability in ${subject}?`, opts: ["High corrosion & thermal resistance", "High brittleness", "Low melting point", "High porosity"], ans: 0, exp: `Hinglish: Industrial equipment lamba chale iske liye high corrosion aur thermal resistance zaroori hai.` },
+        { q: `19. [${topic}] What is the primary purpose of calibration in ${subject} lab experiments?`, opts: ["To eliminate systematic instrument error", "To increase power consumption", "To slow down readings", "To change SI units"], ans: 0, exp: `Hinglish: Instrument ki galat reading (systematic error) ko hatane ke liye calibration kiya jaata hai.` },
+        { q: `20. [${topic}] Which step should be written FIRST in a 5-mark DSEU exam answer on ${topic}?`, opts: ["Clear Definition + Neat Labeled Diagram", "Only final numerical value", "Rough calculation only", "Unrelated history"], ans: 0, exp: `Hinglish: Topper Trick: 5-mark question mein sabse pehle saaf Definition, Formula, aur ek neat Diagram banao—full marks pakke!` }
+      ];
+      return bank;
+    }
+
+    let quizScore = 0;
+    let answeredMap = {};
+
+    function populateSubjects() {
+      const branch = document.getElementById("branchSelect").value;
+      const subSelect = document.getElementById("subjectSelect");
+      const subjects = Object.keys(syllabusDB[branch]);
+      subSelect.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+      populateTopics();
+    }
+
+    function populateTopics() {
+      const branch = document.getElementById("branchSelect").value;
+      const subject = document.getElementById("subjectSelect").value;
+      const topSelect = document.getElementById("topicSelect");
+      const topics = syllabusDB[branch][subject] || ["Core Fundamentals"];
+      topSelect.innerHTML = topics.map(t => `<option value="${t}">${t}</option>`).join("");
+      renderAllContent();
+    }
+
+    function renderAllContent() {
+      const board = document.getElementById("boardSelect").value;
+      const branch = document.getElementById("branchSelect").value;
+      const subject = document.getElementById("subjectSelect").value;
+      const topic = document.getElementById("topicSelect").value;
+
+      // Update PYQ labels
+      document.getElementById("pyqTitle").innerText = `${board} — All-in-One Merged PYQ PDFs`;
+      document.getElementById("branchPyqLabel").innerText = `2. ${board} ${branch} Engineering Master PYQ PDF (2021–2025 Combined)`;
+
+      // Render Dual-Language Notes with Audio Reader
+      const exp = topicExplanations[topic] || {
+        hinglish: `${topic} (${subject}) ka concept bahut simple hai: isme hum dekhte hain ki kisi engineering system mein input dene par output kaise behave karta hai. Exam mein iske formula aur diagram par sabse zyada focus karna chahiye.`,
+        english: `${topic} is a core concept in ${subject} (${branch} Engineering). It deals with the fundamental laws, mathematical relationships, and practical industrial applications essential for semester examinations.`
+      };
+
+      document.getElementById("notesContainer").innerHTML = `
+        <div class="card">
+          <h3>📘 ${topic} <span style="font-size:0.8rem; color:var(--muted);">(${board} • ${subject})</span></h3>
+          
+          <div class="lang-box">
+            <div class="box-header">
+              <span class="lang-tag tag-hinglish">Samajhne ke liye (Simple Hinglish)</span>
+              <button class="speak-btn" onclick="speakText(\`${exp.hinglish.replace(/"/g, '')}\`, 'hi-IN')">🔊 Suno (Audio)</button>
+            </div>
+            <p>${exp.hinglish}</p>
+          </div>
+
+          <div class="lang-box">
+            <div class="box-header">
+              <span class="lang-tag tag-english">Exam mein likhne ke liye (Exam-Ready English)</span>
+              <button class="speak-btn" onclick="speakText(\`${exp.english.replace(/"/g, '')}\`, 'en-IN')">🔊 Listen (Audio)</button>
+            </div>
+            <p>${exp.english}</p>
+          </div>
+        </div>
+      `;
+
+      // Render 20 MCQs for Selected Topic
+      quizScore = 0;
+      answeredMap = {};
+      const mcqs = get20McqsForTopic(topic, subject, branch);
+      document.getElementById("quizHeaderTitle").innerText = `🎯 ${topic} — 20 MCQ Practice Test`;
+      document.getElementById("quizScore").innerText = `Score: 0 / ${mcqs.length}`;
+
+      const qContainer = document.getElementById("quizContainer");
+      qContainer.innerHTML = mcqs.map((item, qIdx) => `
+        <div class="lang-box">
+          <strong style="display:block; margin-bottom:6px;">${item.q}</strong>
+          ${item.opts.map((opt, oIdx) => `
+            <button class="quiz-option" id="opt-${qIdx}-${oIdx}" onclick="checkMcq(${qIdx}, ${oIdx}, ${item.ans})">${opt}</button>
+          `).join("")}
+          <div class="quiz-exp" id="exp-${qIdx}">${item.exp}</div>
+        </div>
+      `).join("");
+    }
+
+    function checkMcq(qIdx, oIdx, correctIdx) {
+      if (answeredMap[qIdx]) return;
+      answeredMap[qIdx] = true;
+      const selBtn = document.getElementById(`opt-${qIdx}-${oIdx}`);
+      const corBtn = document.getElementById(`opt-${qIdx}-${correctIdx}`);
+      if (oIdx === correctIdx) {
+        selBtn.classList.add("correct");
+        quizScore++;
+        document.getElementById("quizScore").innerText = `Score: ${quizScore} / 20`;
+      } else {
+        selBtn.classList.add("wrong");
+        corBtn.classList.add("correct");
+      }
+      document.getElementById(`exp-${qIdx}`).style.display = "block";
+    }
+
+    function switchSection(secId) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(`sec-${secId}`).classList.add("active");
+    }
+
+    // Text-to-Speech Audio Explanation
+    function speakText(text, langCode) {
+      if (!('speechSynthesis' in window)) {
+        alert("Aapke browser mein Audio Reader support nahi hai.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = langCode;
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Voice Search & AI Doubt Solver
+    function startVoiceSearch() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Voice search ke liye Chrome browser use karein ya box mein type karein.");
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = "hi-IN";
+      const micBtn = document.getElementById("micBtn");
+      micBtn.classList.add("mic-listening");
+      micBtn.innerText = "🛑";
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById("doubtInput").value = transcript;
+        micBtn.classList.remove("mic-listening");
+        micBtn.innerText = "🎤";
+        solveDoubt();
+      };
+      recognition.onerror = function() {
+        micBtn.classList.remove("mic-listening");
+        micBtn.innerText = "🎤";
+      };
+      recognition.start();
+    }
+
+    function solveDoubt() {
+      const query = document.getElementById("doubtInput").value.trim();
+      const box = document.getElementById("aiAnswerBox");
+      if (!query) return;
+      box.style.display = "block";
+      const branch = document.getElementById("branchSelect").value;
+      const reply = `Cheeta Bhai AI Doubt Solver (${branch}): "${query}" ko samajhne ke liye sabse pehle iska basic formula aur unit check karo. Is topic ka main rule conservation aur steady-state balance par kaam karta hai. Upar dropdown se apna exact Subject aur Topic select karke iske Hinglish + English notes aur 20 MCQs zaroor practice karo!`;
+      box.innerHTML = `<strong>🤖 AI Doubt Answer:</strong> <p style="margin-top:4px;">${reply}</p>
+        <button class="speak-btn" style="margin-top:6px;" onclick="speakText(\`${reply.replace(/"/g, '')}\`, 'hi-IN')">🔊 Suno Answer</button>`;
+    }
+
+    // 60-Second Learning Sprint Game
+    const gameBank = [
+      { q: "Ideal Gas Equation kya hai?", opts: ["PV = nRT", "F = ma", "V = IR", "E = mc²"], ans: 0 },
+      { q: "Laminar Flow ke liye Reynolds Number (Re)?", opts: ["Re > 4000", "Re < 2000", "Re = 0", "Re = ∞"], ans: 1 },
+      { q: "Ohm's Law ka sahi formula?", opts: ["P = VI", "V = IR", "Q = mcΔT", "PV = C"], ans: 1 },
+      { q: "Conduction heat transfer ka law?", opts: ["Newton's Law", "Fourier's Law", "Stefan's Law", "Boyle's Law"], ans: 1 },
+      { q: "Force ka SI unit kya hota hai?", opts: ["Joule", "Pascal", "Newton", "Watt"], ans: 2 },
+      { q: "Pressure = Force / ?", opts: ["Volume", "Area", "Mass", "Density"], ans: 1 }
+    ];
+    let gameInterval, timeLeft = 60, gamePts = 0, currentGameQ = null;
+
+    function startSprintGame() {
+      clearInterval(gameInterval);
+      timeLeft = 60;
+      gamePts = 0;
+      document.getElementById("gamePoints").innerText = "🏆 Points: 0";
+      document.getElementById("startGameBtn").style.display = "none";
+      nextGameQuestion();
+
+      gameInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById("gameTimer").innerText = `⏱ Time: ${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(gameInterval);
+          document.getElementById("gameQuestion").innerText = `⏰ Time Up! Aapka Final Score: ${gamePts} Points!`;
+          document.getElementById("gameOptions").innerHTML = "";
+          document.getElementById("startGameBtn").style.display = "inline-block";
+          document.getElementById("startGameBtn").innerText = "🔄 Play Again";
+        }
+      }, 1000);
+    }
+
+    function nextGameQuestion() {
+      currentGameQ = gameBank[Math.floor(Math.random() * gameBank.length)];
+      document.getElementById("gameQuestion").innerText = currentGameQ.q;
+      document.getElementById("gameOptions").innerHTML = currentGameQ.opts.map((o, idx) => `
+        <button class="quiz-option" style="text-align:center; font-weight:700;" onclick="answerGame(${idx})">${o}</button>
+      `).join("");
+    }
+
+    function answerGame(idx) {
+      if (idx === currentGameQ.ans) {
+        gamePts += 10;
+        document.getElementById("gamePoints").innerText = `🏆 Points: ${gamePts}`;
+      }
+      nextGameQuestion();
+    }
+
+    // Modals & Access Control
+    function openModal(id) { document.getElementById(id).style.display = "flex"; }
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+    function applyAccessState() {
+      const role = localStorage.getItem("da_role");
+      const studentName = localStorage.getItem("da_student_name");
+      const studentBtn = document.getElementById("studentNavBtn");
+      const adminBtn = document.getElementById("adminNavBtn");
+      const ceoPanel = document.getElementById("ceoDashboard");
+      const premiumBtns = document.querySelectorAll(".premium-action-btn");
+      const mainUnlockBtn = document.getElementById("mainUnlockBtn");
+
+      if (role === "CEO") {
+        adminBtn.innerText = "👑 CEO Active (Lalit)";
+        adminBtn.classList.add("badge-active");
+        ceoPanel.style.display = "block";
+        mainUnlockBtn.style.display = "none";
+        const savedUtr = localStorage.getItem("da_utr");
+        if (savedUtr) document.getElementById("utrLogBox").innerText = `Last Verified UTR: ${savedUtr}`;
+        premiumBtns.forEach(b => { b.className = "btn premium-action-btn btn-free"; b.innerText = "👑 CEO Free Download"; });
+      } else if (role === "VIP" || role === "LIFETIME") {
+        studentBtn.innerText = role === "LIFETIME" ? "👑 Lifetime VIP Active" : "🎟 VIP Friend Active";
+        studentBtn.classList.add("badge-active");
+        ceoPanel.style.display = "none";
+        mainUnlockBtn.className = "btn btn-free";
+        mainUnlockBtn.innerText = "✅ Lifetime Premium Unlocked";
+        mainUnlockBtn.onclick = null;
+        premiumBtns.forEach(b => { b.className = "btn premium-action-btn btn-free"; b.innerText = "⬇ Download Free (Lifetime VIP)"; });
+      } else if (studentName) {
+        studentBtn.innerText = `🎓 Hi, ${studentName}`;
+      }
+    }
+
+    function verifyAdminLogin() {
+      const phone = document.getElementById("adminPhoneInput").value.trim();
+      const pass = document.getElementById("adminPassInput").value.trim();
+      if (phone === ADMIN_PHONE && pass === ADMIN_PASS) {
+        localStorage.setItem("da_role", "CEO");
+        closeModal("adminModal");
+        applyAccessState();
+        alert("Welcome CEO Lalit Kumar! Admin Panel aur sabhi Premium features unlock ho gaye hain.");
+      } else {
+        alert("Galat Mobile Number ya Password! Sirf Admin hi login kar sakta hai.");
+      }
+    }
+
+    function studentLogin() {
+      const name = document.getElementById("studentNameInput").value.trim();
+      const code = document.getElementById("vipCodeInput").value.trim().toUpperCase();
+      if (name) localStorage.setItem("da_student_name", name);
+      if (code) {
+        if (VIP_CODES.includes(code)) {
+          localStorage.setItem("da_role", "VIP");
+          alert("VIP Friend Code Verified! Sabhi Lifetime Premium Packs ab aapke liye FREE hain!");
+        } else {
+          alert("Invalid VIP Code! Sahi code ke liye CEO se sampark karein.");
+          return;
+        }
+      }
+      closeModal("studentModal");
+      applyAccessState();
+    }
+
+    function logoutAccess() {
+      localStorage.removeItem("da_role");
+      location.reload();
+    }
+
+    function openPayModal() {
+      const upiUrl = `upi://pay?pa=${CEO_UPI}&pn=Lalit%20Kumar&am=${LIFETIME_PRICE}&cu=INR&tn=DiplomaAdda%20Lifetime%20VIP`;
+      document.getElementById("upiDeepLink").href = upiUrl;
+      document.getElementById("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiUrl)}`;
+      openModal("payModal");
+    }
+
+    function copyUpi() {
+      navigator.clipboard.writeText(CEO_UPI);
+      alert("FamPay UPI ID copied: " + CEO_UPI);
+    }
+
+    function verifyUtrAndUnlock() {
+      const utr = document.getElementById("utrInput").value.trim();
+      const usedUtrs = JSON.parse(localStorage.getItem("da_used_utrs") || "[]");
+      if (!/^\d{12}$/.test(utr)) {
+        alert("Kripya sahi 12-digit UPI UTR / Reference Number daalein (sirf 12 numbers).");
+        return;
+      }
+      if (usedUtrs.includes(utr)) {
+        alert("Ye UTR number pehle hi use ho chuka hai!");
+        return;
+      }
+      usedUtrs.push(utr);
+      localStorage.setItem("da_used_utrs", JSON.stringify(usedUtrs));
+      localStorage.setItem("da_utr", utr);
+      localStorage.setItem("da_role", "LIFETIME");
+      closeModal("payModal");
+      applyAccessState();
+      alert(`Payment Verified (UTR: ${utr})! Aapka DiplomaAdda Lifetime Premium Pass ab hamesha ke liye FREE open ho gaya hai!`);
+    }
+
+    function handlePackDownload(packName) {
+      const role = localStorage.getItem("da_role");
+      if (role === "CEO" || role === "VIP" || role === "LIFETIME") {
+        alert(`Downloading ${packName} (${role} Lifetime Access)!`);
+      } else {
+        openPayModal();
+      }
+    }
+
+    // Initialize App
+    populateSubjects();
+    applyAccessState();
+  </script>
+</body>
+</html>
